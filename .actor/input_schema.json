@@ -1,0 +1,41 @@
+{
+  "title": "Shopify Catalog Price Monitor input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "storeUrls": {
+      "title": "Store URLs",
+      "type": "array",
+      "description": "List of public HTTPS Shopify storefront URLs to monitor (such as https://yourstore.myshopify.com).",
+      "sectionCaption": "Stores",
+      "editor": "stringList",
+      "default": []
+    },
+    "maxProductsPerStore": {
+      "title": "Max products per store",
+      "type": "integer",
+      "description": "Maximum number of products to read from each store feed before stopping.",
+      "sectionCaption": "Limits",
+      "minimum": 1,
+      "maximum": 2000,
+      "default": 250
+    },
+    "onlyChanges": {
+      "title": "Only changed items",
+      "type": "boolean",
+      "description": "Push only products whose price, stock status, or title changed since the last run for this domain.",
+      "sectionCaption": "Filters",
+      "default": true
+    },
+    "requestDelayMs": {
+      "title": "Request delay (ms)",
+      "type": "integer",
+      "description": "Delay in milliseconds between product page fetches to stay rate-limit friendly.",
+      "sectionCaption": "Rate limits",
+      "minimum": 0,
+      "maximum": 60000,
+      "default": 500
+    }
+  },
+  "required": ["storeUrls"]
+}

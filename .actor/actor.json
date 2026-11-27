@@ -1,0 +1,12 @@
+{
+  "actorSpecification": 1,
+  "name": "shopify-catalog-price-monitor",
+  "version": "1.0",
+  "meta": {
+    "title": "Shopify Catalog Price Monitor",
+    "description": "Monitors Shopify store catalogs for price changes, new products, and stock updates via /products.json feed",
+    "keywords": ["shopify", "ecommerce", "price-monitoring", "catalog", "products"]
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile"
+}

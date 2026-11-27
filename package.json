@@ -1,0 +1,9 @@
+{
+  "name": "shopify-catalog-price-monitor",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "apify": "^3.0.0"
+  }
+}
