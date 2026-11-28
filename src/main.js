@@ -126,7 +126,7 @@ export async function runMonitor(rawInput, deps = {}) {
 }
 
 async function runCli() {
-  const { Actor } = await import('apify');
+  const { Actor, log } = await import('apify');
   await Actor.init();
   try {
     const input = await Actor.getInput();
@@ -138,10 +138,10 @@ async function runCli() {
       validatePublicUrl,
       fetchProductsPage
     });
-    Actor.log.info('Run summary', res.output);
+    log.info('Run summary', res.output);
     await Actor.exit();
   } catch (err) {
-    Actor.log.error('Actor failed', { error: err?.message || String(err) });
+    log.error('Actor failed', { error: err?.message || String(err) });
     await Actor.fail(err?.message || String(err));
   }
 }
