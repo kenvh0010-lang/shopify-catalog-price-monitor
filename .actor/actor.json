@@ -1,12 +1,25 @@
 {
-  "actorSpecification": 1,
-  "name": "shopify-catalog-price-monitor",
-  "version": "1.0",
-  "meta": {
-    "title": "Shopify Catalog Price Monitor",
-    "description": "Monitors Shopify store catalogs for price changes, new products, and stock updates via /products.json feed",
-    "keywords": ["shopify", "ecommerce", "price-monitoring", "catalog", "products"]
-  },
-  "input": "./input_schema.json",
-  "dockerfile": "../Dockerfile"
+    "$schema":  "https://apify.com/schemas/v1/actor.ide.json",
+    "actorSpecification":  1,
+    "name":  "shopify-catalog-price-monitor",
+    "title":  "Shopify Catalog Price Monitor",
+    "description":  "Monitors Shopify store catalogs for price changes, new products, and stock updates via /products.json feed",
+    "version":  "1.0",
+    "meta":  {
+                 "title":  "Shopify Catalog Price Monitor",
+                 "description":  "Monitors Shopify store catalogs for price changes, new products, and stock updates via /products.json feed",
+                 "keywords":  [
+                                  "shopify",
+                                  "ecommerce",
+                                  "price-monitoring",
+                                  "catalog",
+                                  "products"
+                              ]
+             },
+    "inputSchema":  "./input_schema.json",
+    "outputSchema":  "./output_schema.json",
+    "storages":  {
+                     "dataset":  "./dataset_schema.json"
+                 },
+    "dockerfile":  "../Dockerfile"
 }
