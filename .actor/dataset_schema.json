@@ -1,0 +1,75 @@
+{
+    "$schema":  "https://apify.com/schemas/v1/dataset.ide.json",
+    "actorSpecification":  1,
+    "fields":  {
+                   "$schema":  "http://json-schema.org/draft-07/schema#",
+                   "type":  "object",
+                   "properties":  {
+                                      "timestamp":  {
+                                                        "type":  "string",
+                                                        "title":  "Timestamp"
+                                                    },
+                                      "domain":  {
+                                                     "type":  "string",
+                                                     "title":  "Domain"
+                                                 },
+                                      "snapshotId":  {
+                                                         "type":  "string",
+                                                         "title":  "Snapshot ID"
+                                                     },
+                                      "eventType":  {
+                                                        "type":  "string",
+                                                        "title":  "Event Type"
+                                                    },
+                                      "product":  {
+                                                      "type":  "object",
+                                                      "title":  "Product"
+                                                  },
+                                      "previous":  {
+                                                       "type":  [
+                                                                    "object",
+                                                                    "null"
+                                                                ],
+                                                       "title":  "Previous Product"
+                                                   },
+                                      "url":  {
+                                                  "type":  "string",
+                                                  "title":  "Store URL"
+                                              }
+                                  }
+               },
+    "views":  {
+                  "overview":  {
+                                   "title":  "Overview",
+                                   "transformation":  {
+                                                          "fields":  [
+                                                                         "eventType",
+                                                                         "domain",
+                                                                         "url",
+                                                                         "timestamp"
+                                                                     ]
+                                                      },
+                                   "display":  {
+                                                   "component":  "table",
+                                                   "properties":  {
+                                                                      "eventType":  {
+                                                                                        "format":  "text",
+                                                                                        "label":  "Event"
+                                                                                    },
+                                                                      "domain":  {
+                                                                                     "format":  "text",
+                                                                                     "label":  "Domain"
+                                                                                 },
+                                                                      "url":  {
+                                                                                  "format":  "link",
+                                                                                  "label":  "Store URL"
+                                                                              },
+                                                                      "timestamp":  {
+                                                                                        "format":  "text",
+                                                                                        "label":  "Timestamp"
+                                                                                    }
+                                                                  }
+                                               }
+                               }
+              }
+}
