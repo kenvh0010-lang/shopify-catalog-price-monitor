@@ -91,11 +91,18 @@ export async function runMonitor(rawInput, deps = {}) {
       };
 
       const chargeRes = await pushData(item, PAY_PER_EVENT_TAG);
-      const charged = chargeRes && typeof chargeRes.chargedCount === 'number' ? chargeRes.chargedCount : 1;
-      if (charged === 0 && deps.enforceCharging !== false && chargeRes && 'chargedCount' in chargeRes) {
+      const chargeLimitHit = Boolean(
+        deps.enforceCharging !== false &&
+        chargeRes && (
+          chargeRes.eventChargeLimitReached === true ||
+          (!('eventChargeLimitReached' in chargeRes) && 'chargedCount' in chargeRes && chargeRes.chargedCount === 0)
+        )
+      );
+      if (chargeLimitHit) {
         remainingBudget = 0;
         break;
       }
+      const charged = chargeRes && typeof chargeRes.chargedCount === 'number' ? chargeRes.chargedCount : 1;
       remainingBudget -= charged;
       pushed.push(item);
       storePushed += 1;
@@ -114,6 +121,7 @@ export async function runMonitor(rawInput, deps = {}) {
 
   const output = { pushedEvents: pushed.length, stores: storeSummaries };
   await setValue('OUTPUT', output);
+  console.log(JSON.stringify(output));
   return { output, pushed };
 }
 

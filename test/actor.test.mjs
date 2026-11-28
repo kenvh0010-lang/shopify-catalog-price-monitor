@@ -154,6 +154,24 @@ test('mock HTTP server full lifecycle: pagination, diff events (new, price_drop,
       { kvs: kvs4, validatePublicUrl: passGuard, fetchProductsPage: mockFetchPage, pushData: async (item) => { if (pushed4.length >= 2) return { chargedCount: 0 }; pushed4.push(item); return { chargedCount: 1 }; } }
     );
     assert.equal(pushed4.length, 2);
+
+    // Owner/free run with chargedCount === 0 and eventChargeLimitReached === false must NOT abort
+    const kvs5 = createMemoryKvs();
+    const pushed5 = [];
+    await runMonitor(
+      { storeUrls: ['https://mock.myshopify.test'], maxProductsPerStore: 4, onlyChanges: false, requestDelayMs: 0 },
+      { kvs: kvs5, validatePublicUrl: passGuard, fetchProductsPage: mockFetchPage, pushData: async (item) => { pushed5.push(item); return { chargedCount: 0, eventChargeLimitReached: false }; } }
+    );
+    assert.equal(pushed5.length, 4);
+
+    // PPE budget stop when eventChargeLimitReached === true
+    const kvs6 = createMemoryKvs();
+    const pushed6 = [];
+    await runMonitor(
+      { storeUrls: ['https://mock.myshopify.test'], maxProductsPerStore: 4, onlyChanges: false, requestDelayMs: 0 },
+      { kvs: kvs6, validatePublicUrl: passGuard, fetchProductsPage: mockFetchPage, pushData: async (item) => { if (pushed6.length >= 1) return { chargedCount: 0, eventChargeLimitReached: true }; pushed6.push(item); return { chargedCount: 1, eventChargeLimitReached: false }; } }
+    );
+    assert.equal(pushed6.length, 1);
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }
